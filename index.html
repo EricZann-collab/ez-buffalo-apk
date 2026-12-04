@@ -62,10 +62,11 @@
       background: radial-gradient(circle at center, #1c1608 0%, #050507 75%);
       align-items: center;
       justify-content: center;
+      gap: 16px;
     }
     .ez-logo-wrap {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 10px;
     }
     .ez-crown {
       font-size: 34px;
@@ -106,6 +107,16 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
       transition: width 0.1s linear;
+    }
+    .enter-splash-btn {
+      background: linear-gradient(180deg, #ffd166, #d97706);
+      border: 2px solid #fef08a;
+      color: #1a0b00;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     /* SCREEN 2: LOBBY (10 ROOMS -> 5 GROUPS -> 4 CHAIRS) */
@@ -684,7 +695,7 @@
   </div>
 
   <!-- SCREEN 1: EZ GAMES SPLASH -->
-  <div id="screen1" class="screen active" onclick="enterLobbyNow()">
+  <div id="screen1" class="screen active">
     <div class="ez-logo-wrap">
       <div class="ez-crown">👑</div>
       <div class="ez-title">EZ Games</div>
@@ -693,6 +704,7 @@
     <div class="loader-bar-outer">
       <div class="loader-bar-inner" id="splashBar"></div>
     </div>
+    <button class="enter-splash-btn" onclick="enterLobbyNow()">Enter Lobby</button>
   </div>
 
   <!-- SCREEN 2: LOBBY (10 ROOMS -> 5 GROUPS -> 4 CHAIRS) -->
@@ -752,13 +764,4 @@
 
     <div class="reel-frame" id="reelFrame">
       <div class="free-spin-banner" id="freeSpinBanner">🔥 FREE GAMES LEFT: 8</div>
-      <div class="reel-col" id="col0"></div>
-      <div class="reel-col" id="col1"></div>
-      <div class="reel-col" id="col2"></div>
-      <div class="reel-col" id="col3"></div>
-      <div class="reel-col" id="col4"></div>
-    </div>
-
-    <div class="slot-bottombar">
-      <div class="bet-controls">
-        <button class="circ-btn" onclick="c
+  

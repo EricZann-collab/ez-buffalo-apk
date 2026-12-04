@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EZ Games - African Buffalo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #07080d;
+      color: #fff;
+      overflow: hidden;
+    }
+    #rotateOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #07080d;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    @media screen and (orientation: portrait) {
+      #rotateOverlay { display: flex; }
+    }
+    .rotate-icon {
+      font-size: 52px;
+      margin-bottom: 14px;
+      animation: tilt 1.5s infinite ease-in-out;
+    }
+    @keyframes tilt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-90deg); }
+    }
+
+    .screen {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* SCREEN 1: EZ GAMES SPLASH */
+    #screen1 {
+      background: radial-gradient(circle at center, #1c1608 0%, #050507 75%);
+      align-items: center;
+      justify-content: center;
+    }
+    .ez-logo-wrap {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .ez-crown {
+      font-size: 34px;
+      margin-bottom: -8px;
+      filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.8));
+    }
+    .ez-title {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #fff3b0 0%, #ffd166 45%, #e07a00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(255, 166, 0, 0.45));
+      line-height: 1;
+    }
+    .ez-sub {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #60a5fa;
+      text-shadow: 0 2px 8px rgba(37, 99, 235, 0.7);
+      margin-top: 6px;
+    }
+    .loader-bar-outer {
+      width: 320px;
+      height: 14px;
+      background: #1a1d29;
+      border: 2px solid #d4a338;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .loader-bar-inner {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
+      transition: width 0.1s linear;
+    }
+
+    /* SCREEN 2: LOBBY (10 ROOMS -> 5 GROUPS -> 4 CHAIRS) */
+    #screen2 {
+      background: radial-gradient(circle at 50% 20%, #3b0d54 0%, #140724 65%, #090312 100%);
+    }
+    .lobby-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: rgba(12, 5, 24, 0.85);
+      border-bottom: 1px solid #6b21a8;
+    }
+    .lobby-brand {
+      font-weight: 900;
+      font-size: 16px;
+      color: #ffd166;
+    }
+    .lobby-stats {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      align-items: center;
+    }
+    .pill {
+      background: #23103a;
+      border: 1px solid #9333ea;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .room-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .room-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #1e1133;
+      border: 1px solid #581c87;
+      color: #d8b4fe;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .room-tab.active {
+      background: linear-gradient(180deg, #ffd166, #d97706);
+      color: #1a0b00;
+      border-color: #fef08a;
+    }
+    .groups-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      padding: 12px;
+      align-items: center;
+    }
+    .group-card {
+      background: linear-gradient(180deg, #2b124c 0%, #17082b 100%);
+      border: 2px solid #9333ea;
+      border-radius: 14px;
+      padding: 8px;
+      height: 100%;
+      max-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .group-header {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffd166;
+      background: rgba(0,0,0,0.4);
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .cabinet-banner {
+      background: linear-gradient(135deg, #7c2d12, #b45309);
+      border: 1px solid #fbbf24;
+      border-radius: 8px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fef3c7;
+    }
+    .chairs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .chair-btn {
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.1s;
+    }
+    .chair-btn.open {
+      background: linear-gradient(180deg, #065f46, #064e3b);
+      border-color: #34d399;
+      color: #ecfdf5;
+    }
+    .chair-btn.open:active { transform: scale(0.95); }
+    .chair-btn.bot {
+      background: #27193d;
+      border-color: #6b21a8;
+      color: #c084fc;
+      cursor: not-allowed;
+    }
+
+    /* SCREEN 3: AFRICAN BUFFALO LOADING */
+    #screen3 {
+      background: radial-gradient(circle at center, #6b2108 0%, #1c0802 80%);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .buffalo-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 18px;
+    }
+    .preview-card { text-align: center; }
+    .preview-icon {
+      font-size: 54px;
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.7));
+    }
+    .preview-label {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffd166;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    .buffalo-hero { text-align: center; }
+    .buffalo-hero-icon {
+      font-size: 84px;
+      line-height: 1;
+      filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.8));
+    }
+    .buffalo-hero-title {
+      font-size: 30px;
+      font-weight: 900;
+      color: #4ade80;
+      text-shadow: 0 2px 0 #14532d, 0 0 12px rgba(0,0,0,0.9);
+      line-height: 1.05;
+    }
+    .buffalo-hero-title span {
+      display: block;
+      color: #facc15;
+    }
+    .game-load-wrap {
+      width: 360px;
+      background: #140904;
+      border: 2px solid #eab308;
+      border-radius: 10px;
+      height: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-load-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #22d3ee);
+    }
+    .game-load-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      text-shadow: 0 1px 2px #000;
+    }
+
+    /* SCREEN 4: MAIN 5x4 BUFFALO SLOT MACHINE */
+    #screen4 {
+      background: linear-gradient(180deg, #3b0a0a 0%, #1a0505 100%);
+      justify-content: space-between;
+    }
+    .slot-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 12px;
+      background: linear-gradient(180deg, #5c1111, #2e0707);
+      border-bottom: 2px solid #d97706;
+      height: 40px;
+    }
+    .top-btn {
+      background: #78350f;
+      border: 1px solid #fbbf24;
+      color: #fef3c7;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .meter-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .meter {
+      background: rgba(0,0,0,0.55);
+      border: 1px solid #b45309;
+      border-radius: 6px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .meter span.lbl { color: #fcd34d; font-size: 10px; }
+    .meter span.val { color: #ffffff; font-size: 13px; }
+    .ways-badge {
+      background: #92400e;
+      border: 1px solid #fde047;
+      color: #fef08a;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .reel-frame {
+      flex: 1;
+      margin: 6px 14px;
+      background: #2b0909;
+      border: 3px solid #f59e0b;
+      border-radius: 12px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      position: relative;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.85);
+    }
+    .reel-col {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+      border-radius: 8px;
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 2px;
+      padding: 2px;
+      overflow: hidden;
+    }
+    .cell {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      position: relative;
+      transition: transform 0.15s;
+    }
+    .cell.win-cell {
+      background: #fef08a;
+      box-shadow: inset 0 0 0 3px #dc2626, 0 0 12px #facc15;
+      animation: pulseWin 0.5s infinite alternate;
+    }
+    @keyframes pulseWin {
+      from { transform: scale(0.96); }
+      to { transform: scale(1.03); }
+    }
+    .cell-tag {
+      font-size: 9px;
+      font-weight: 900;
+      line-height: 1;
+      margin-top: -2px;
+    }
+    .sym-card {
+      font-size: 24px;
+      font-weight: 900;
+      text-shadow: 0 1px 0 #000;
+    }
+    .free-spin-banner {
+      display: none;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #dc2626, #ea580c);
+      border: 2px solid #fef08a;
+      color: #fff;
+      padding: 3px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      z-index: 10;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    }
+
+    .slot-bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: #140404;
+      border-top: 2px solid #b45309;
+      height: 54px;
+      gap: 8px;
+    }
+    .bet-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    .circ-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #f59e0b, #b45309);
+      border: 1px solid #fef08a;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .bet-box {
+      background: #270a0a;
+      border: 1px solid #d97706;
+      border-radius: 8px;
+      padding: 2px 10px;
+      text-align: center;
+      min-width: 78px;
+    }
+    .bet-box .b-val { font-size: 14px; font-weight: 900; color: #fff; }
+    .bet-box .b-lbl { font-size: 9px; color: #fcd34d; }
+    .denom-btn {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      border: 2px solid #bbf7d0;
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .denom-menu {
+      display: none;
+      position: absolute;
+      bottom: 44px;
+      left: 120px;
+      background: #1f0909;
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 4px;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 50;
+    }
+    .denom-opt {
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: #78350f;
+      color: #fef3c7;
+      font-size: 11px;
+      font-weight: 900;
+      border: none;
+      cursor: pointer;
+    }
+    .denom-opt.active { background: #22c55e; color: #fff; }
+    .status-strip {
+      flex: 1;
+      background: #090202;
+      border: 1px solid #78350f;
+      border-radius: 8px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fde047;
+      padding: 0 8px;
+      text-align: center;
+    }
+    .action-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    .max-btn {
+      background: linear-gradient(180deg, #f59e0b, #b45309);
+      border: 1px solid #fef08a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .auto-btn {
+      background: #374151;
+      border: 1px solid #9ca3af;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .auto-menu {
+      display: none;
+      position: absolute;
+      bottom: 44px;
+      right: 76px;
+      background: #450a0a;
+      border: 2px solid #f59e0b;
+      border-radius: 10px;
+      padding: 4px;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 50;
+      min-width: 92px;
+    }
+    .auto-opt {
+      background: #7f1d1d;
+      color: #fef2f2;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .spin-btn {
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      border: 2px solid #dcfce7;
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 8px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
+    }
+    .spin-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .parchment-box {
+      background: linear-gradient(180deg, #fef3c7, #fde68a);
+      border: 4px solid #b45309;
+      border-radius: 16px;
+      color: #451a03;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .parchment-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #1d4ed8;
+      text-shadow: 0 1px 0 #fff;
+      margin-bottom: 8px;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      font-size: 11px;
+    }
+    .pay-card {
+      background: #3b0764;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      padding: 5px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pay-card .p-ico { font-size: 24px; }
+    .pay-card .p-txt { font-size: 10px; line-height: 1.25; font-weight: 700; }
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+      padding: 6px 12px;
+    }
+    .modal-nav {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .back-game-btn {
+      background: linear-gradient(180deg, #facc15, #ca8a04);
+      border: 2px solid #713f12;
+      color: #422006;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .owner-box {
+      background: #111827;
+      border: 2px solid #fbbf24;
+      border-radius: 14px;
+      padding: 16px;
+      color: #fff;
+      width: 340px;
+      text-align: center;
+    }
+    .owner-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .o-btn {
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="rotateOverlay">
+    <div class="rotate-icon">📱</div>
+    <h2>Rotate Your Phone to Landscape</h2>
+    <p style="color:#9ca3af; font-size:13px; margin-top:6px;">EZ Games - African Buffalo plays in horizontal mode.</p>
+  </div>
+
+  <!-- SCREEN 1: EZ GAMES SPLASH -->
+  <div id="screen1" class="screen active">
+    <div class="ez-logo-wrap">
+      <div class="ez-crown">👑</div>
+      <div class="ez-title">EZ Games</div>
+      <div class="ez-sub">EricZann Games</div>
+    </div>
+    <div class="loader-bar-outer">
+      <div class="loader-bar-inner" id="splashBar"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: LOBBY (10 ROOMS -> 5 GROUPS -> 4 CHAIRS) -->
+  <div id="screen2" class="screen">
+    <div class="lobby-top">
+      <div class="lobby-brand">👑 EZ Games Hall</div>
+      <div class="lobby-stats">
+        <div class="pill">🤖 Bots: <span id="botCountLabel">50</span> / 200</div>
+        <div class="pill">💰 Wallet: <span id="lobbyWallet">10,000</span></div>
+        <button class="top-btn" onclick="openOwner()">👑 Owner</button>
+      </div>
+    </div>
+    <div class="room-tabs" id="roomTabs"></div>
+    <div class="groups-grid" id="groupsGrid"></div>
+  </div>
+
+  <!-- SCREEN 3: AFRICAN BUFFALO LOADING -->
+  <div id="screen3" class="screen">
+    <div class="buffalo-showcase">
+      <div class="preview-card">
+        <div class="preview-icon">🪙</div>
+        <div class="preview-label">SCATTER</div>
+      </div>
+      <div class="buffalo-hero">
+        <div class="buffalo-hero-icon">🦬</div>
+        <div class="buffalo-hero-title">AFRICAN<span>BUFFALO</span></div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-icon">🌅</div>
+        <div class="preview-label">WILD</div>
+      </div>
+    </div>
+    <div class="game-load-wrap">
+      <div class="game-load-fill" id="gameLoadFill"></div>
+      <div class="game-load-text" id="gameLoadText">0%</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: MAIN 5x4 SLOT MACHINE -->
+  <div id="screen4" class="screen">
+    <div class="slot-topbar">
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="top-btn" onclick="leaveSeat()">⬅ Lobby</button>
+        <span style="font-size:11px; color:#fcd34d; font-weight:800;" id="seatLabel">R1 • G1 • C1</span>
+      </div>
+      <div class="meter-group">
+        <div class="meter"><span class="lbl">WALLET</span><span class="val" id="walletDisplay">10000</span></div>
+        <div class="meter"><span class="lbl">BET</span><span class="val" id="betDisplay">80</span></div>
+        <div class="meter"><span class="lbl">WIN</span><span class="val" id="winDisplay">0</span></div>
+        <div class="ways-badge">1024 WAYS</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="top-btn" onclick="openRulesModal('paytable')">📊 Rules</button>
+        <button class="top-btn" onclick="openOwner()">👑</button>
+      </div>
+    </div>
+
+    <div class="reel-frame" id="reelFrame">
+      <div class="free-spin-banner" id="freeSpinBanner">🔥 FREE GAMES LEFT: 8</div>
+      <div class="reel-col" id="col0"></div>
+      <div class="reel-col" id="col1"></div>
+      <div class="reel-col" id="col2"></div>
+      <div class="reel-col" id="col3"></div>
+      <div class="reel-col" id="col4"></div>
+    </div>
+
+    <div class="slot-bottombar">
+      <div class="bet-controls">
+        <button class="circ-btn" onclick="changeBet(-1)">-</button>
+ 

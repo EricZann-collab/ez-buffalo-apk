@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>EZ Games - African Buffalo</title>
+  <title>EZ GAMING - Special Buffalo Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+Myanmar:wght@500;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -11,757 +14,980 @@
       padding: 0;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+
     html, body {
       width: 100%;
       height: 100%;
-      background: #07080d;
-      color: #fff;
       overflow: hidden;
+      background: #071921;
+      font-family: 'Noto Sans Myanmar', sans-serif;
+      color: #fff;
     }
-    #rotateOverlay {
+
+    /* Orientation Hint for Portrait Mode */
+    #rotate-warning {
       display: none;
       position: fixed;
       inset: 0;
-      background: #07080d;
       z-index: 9999;
+      background: radial-gradient(circle at center, #0e3b47 0%, #051318 100%);
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
     }
-    @media screen and (orientation: portrait) {
-      #rotateOverlay { display: flex; }
-    }
-    .rotate-icon {
-      font-size: 52px;
+    #rotate-warning .phone-icon {
+      font-size: 54px;
       margin-bottom: 14px;
-      animation: tilt 1.5s infinite ease-in-out;
+      animation: rotateHint 1.8s infinite ease-in-out;
     }
-    @keyframes tilt {
+    @keyframes rotateHint {
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(-90deg); }
     }
+    @media screen and (orientation: portrait) {
+      #rotate-warning {
+        display: flex;
+      }
+    }
 
-    .screen {
-      display: none;
+    /* Main Stage & Oriental Cloud/Gold Backdrop */
+    #app {
+      position: relative;
       width: 100vw;
       height: 100vh;
-      position: relative;
       overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(255, 232, 155, 0.72) 0%, rgba(255, 200, 92, 0.25) 32%, transparent 62%),
+        radial-gradient(circle at 18% 85%, #0d6d7a 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, #0d6d7a 0%, transparent 45%),
+        linear-gradient(180deg, #1b5968 0%, #0d4554 52%, #072933 100%);
+    }
+
+    /* Decorative Gold Cloud Swirls & Floating Coins */
+    .bg-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 88%, #0e606e 38px, #e3b23c 40px, #0a4954 43px, transparent 44px),
+        radial-gradient(circle at 26% 94%, #0e606e 48px, #e3b23c 50px, #0a4954 53px, transparent 54px),
+        radial-gradient(circle at 74% 94%, #0e606e 48px, #e3b23c 50px, #0a4954 53px, transparent 54px),
+        radial-gradient(circle at 88% 88%, #0e606e 38px, #e3b23c 40px, #0a4954 43px, transparent 44px),
+        radial-gradient(circle at 8% 45%, #0e606e 44px, #e3b23c 46px, transparent 47px),
+        radial-gradient(circle at 92% 45%, #0e606e 44px, #e3b23c 46px, transparent 47px);
+      opacity: 0.9;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff7c2;
+      border-radius: 50%;
+      box-shadow: 0 0 12px 4px rgba(255, 224, 102, 0.85);
+      animation: twinkle 2.4s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    .coin {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe98a, #d89614 70%, #8f5b00 100%);
+      border: 2px solid #fff0a6;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      animation: floatCoin 4s infinite ease-in-out;
+    }
+    .coin::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border: 2px solid #965c00;
+      background: rgba(120, 72, 0, 0.25);
+    }
+    @keyframes floatCoin {
+      0%, 100% { transform: translateY(0px) rotate(-12deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+
+    /* Brand Header (EZ GAMING + SPECIAL BUFFALO GAME) */
+    .brand-header {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 4.5vh;
+      text-align: center;
+    }
+
+    .logo-main {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(36px, 6.8vw, 66px);
+      letter-spacing: 2px;
+      line-height: 1;
+      background: linear-gradient(180deg, #ff4b3a 0%, #c90a0a 55%, #7a0000 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 2px 0 #ffe37a)
+        drop-shadow(0 -2px 0 #ffe37a)
+        drop-shadow(2px 0 0 #ffe37a)
+        drop-shadow(-2px 0 0 #ffe37a)
+        drop-shadow(0 6px 0 #9c5b00)
+        drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65));
+      transform: perspective(420px) rotateX(6deg);
+    }
+
+    .logo-sub-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      width: min(82vw, 540px);
+    }
+
+    .gold-bar-line {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #ffd35c, #ff9900, #ffe680);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+    .gold-bar-line.right {
+      background: linear-gradient(270deg, transparent, #ffd35c, #ff9900, #ffe680);
+    }
+
+    .logo-sub {
+      font-family: 'Cinzel', serif;
+      font-weight: 900;
+      font-size: clamp(14px, 2.5vw, 23px);
+      letter-spacing: 1.5px;
+      background: linear-gradient(180deg, #fff3a1 0%, #ffb703 55%, #d96b00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
+      white-space: nowrap;
+    }
+
+    /* Screens */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
     }
     .screen.active {
       display: flex;
-      flex-direction: column;
     }
 
-    /* SCREEN 1: EZ GAMES SPLASH */
-    #screen1 {
-      background: radial-gradient(circle at center, #1c1608 0%, #050507 75%);
+    /* STEP 1: LOADING SCREEN */
+    #screen-loading {
+      align-items: center;
+      padding-bottom: 6vh;
+    }
+
+    .buffalo-emblem {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #163d66, #08192e 75%);
+      border: 4px solid #ffd25a;
+      box-shadow: 0 0 25px rgba(255, 210, 90, 0.55), inset 0 0 18px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      margin-top: -1vh;
     }
-    .ez-logo-wrap {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-    .ez-crown {
-      font-size: 34px;
-      margin-bottom: -8px;
-      filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.8));
-    }
-    .ez-title {
-      font-size: 56px;
+    .buffalo-emblem span {
+      font-family: 'Cinzel', serif;
       font-weight: 900;
-      letter-spacing: 2px;
-      background: linear-gradient(180deg, #fff3b0 0%, #ffd166 45%, #e07a00 100%);
+      font-size: 32px;
+      background: linear-gradient(180deg, #fff1a8, #d4941c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 12px rgba(255, 166, 0, 0.45));
       line-height: 1;
     }
-    .ez-sub {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #60a5fa;
-      text-shadow: 0 2px 8px rgba(37, 99, 235, 0.7);
-      margin-top: 6px;
-    }
-    .loader-bar-outer {
-      width: 320px;
-      height: 14px;
-      background: #1a1d29;
-      border: 2px solid #d4a338;
-      border-radius: 999px;
-      overflow: hidden;
-      padding: 2px;
-    }
-    .loader-bar-inner {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
-      transition: width 0.1s linear;
-    }
-    .enter-splash-btn {
-      background: linear-gradient(180deg, #ffd166, #d97706);
-      border: 2px solid #fef08a;
-      color: #1a0b00;
-      font-weight: 900;
-      font-size: 13px;
-      padding: 8px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* SCREEN 2: LOBBY (10 ROOMS -> 5 GROUPS -> 4 CHAIRS) */
-    #screen2 {
-      background: radial-gradient(circle at 50% 20%, #3b0d54 0%, #140724 65%, #090312 100%);
-    }
-    .lobby-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 16px;
-      background: rgba(12, 5, 24, 0.85);
-      border-bottom: 1px solid #6b21a8;
-    }
-    .lobby-brand {
-      font-weight: 900;
-      font-size: 16px;
-      color: #ffd166;
-    }
-    .lobby-stats {
-      display: flex;
-      gap: 10px;
-      font-size: 12px;
-      align-items: center;
-    }
-    .pill {
-      background: #23103a;
-      border: 1px solid #9333ea;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .buffalo-emblem small {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #ffd978;
+      margin-top: 2px;
       font-weight: 700;
     }
-    .room-tabs {
-      display: flex;
-      gap: 6px;
-      padding: 8px 12px;
-      overflow-x: auto;
-      background: rgba(0, 0, 0, 0.35);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .room-tab {
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: #1e1133;
-      border: 1px solid #581c87;
-      color: #d8b4fe;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .room-tab.active {
-      background: linear-gradient(180deg, #ffd166, #d97706);
-      color: #1a0b00;
-      border-color: #fef08a;
-    }
-    .groups-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      padding: 12px;
-      align-items: center;
-    }
-    .group-card {
-      background: linear-gradient(180deg, #2b124c 0%, #17082b 100%);
-      border: 2px solid #9333ea;
-      border-radius: 14px;
-      padding: 8px;
-      height: 100%;
-      max-height: 250px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
-    }
-    .group-header {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #ffd166;
-      background: rgba(0,0,0,0.4);
-      padding: 4px;
-      border-radius: 8px;
-    }
-    .cabinet-banner {
-      background: linear-gradient(135deg, #7c2d12, #b45309);
-      border: 1px solid #fbbf24;
-      border-radius: 8px;
-      padding: 6px 4px;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: #fef3c7;
-    }
-    .chairs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .chair-btn {
-      border-radius: 8px;
-      padding: 7px 4px;
-      font-size: 10px;
-      font-weight: 800;
-      border: 1px solid;
-      cursor: pointer;
+
+    .loading-area {
+      width: min(74vw, 560px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      transition: transform 0.1s;
-    }
-    .chair-btn.open {
-      background: linear-gradient(180deg, #065f46, #064e3b);
-      border-color: #34d399;
-      color: #ecfdf5;
-    }
-    .chair-btn.open:active { transform: scale(0.95); }
-    .chair-btn.bot {
-      background: #27193d;
-      border-color: #6b21a8;
-      color: #c084fc;
-      cursor: not-allowed;
     }
 
-    /* SCREEN 3: AFRICAN BUFFALO LOADING */
-    #screen3 {
-      background: radial-gradient(circle at center, #6b2108 0%, #1c0802 80%);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .buffalo-showcase {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-      margin-bottom: 18px;
-    }
-    .preview-card { text-align: center; }
-    .preview-icon {
-      font-size: 54px;
-      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.7));
-    }
-    .preview-label {
-      font-size: 14px;
-      font-weight: 900;
-      color: #ffd166;
-      letter-spacing: 1px;
-      margin-top: 4px;
-    }
-    .buffalo-hero { text-align: center; }
-    .buffalo-hero-icon {
-      font-size: 84px;
-      line-height: 1;
-      filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.8));
-    }
-    .buffalo-hero-title {
-      font-size: 30px;
-      font-weight: 900;
-      color: #4ade80;
-      text-shadow: 0 2px 0 #14532d, 0 0 12px rgba(0,0,0,0.9);
-      line-height: 1.05;
-    }
-    .buffalo-hero-title span {
-      display: block;
-      color: #facc15;
-    }
-    .game-load-wrap {
-      width: 360px;
-      background: #140904;
-      border: 2px solid #eab308;
-      border-radius: 10px;
-      height: 22px;
+    .progress-frame {
       position: relative;
+      width: 100%;
+      height: 26px;
+      padding: 3px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffe27a 0%, #b57308 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #1a1106;
+      border-radius: 4px;
       overflow: hidden;
     }
-    .game-load-fill {
-      height: 100%;
+
+    .progress-fill {
       width: 0%;
-      background: linear-gradient(90deg, #06b6d4, #22d3ee);
+      height: 100%;
+      background: linear-gradient(180deg, #fff099 0%, #ffbe0b 48%, #e07a00 100%);
+      box-shadow: 0 0 12px rgba(255, 200, 30, 0.8);
+      transition: width 0.08s linear;
     }
-    .game-load-text {
+
+    .progress-percent {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
-      text-shadow: 0 1px 2px #000;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+      text-shadow: 0 1px 3px #000, 0 0 6px #000;
     }
 
-    /* SCREEN 4: MAIN 5x4 BUFFALO SLOT MACHINE */
-    #screen4 {
-      background: linear-gradient(180deg, #3b0a0a 0%, #1a0505 100%);
-      justify-content: space-between;
+    .loading-text-mm {
+      margin-top: 8px;
+      font-size: clamp(13px, 2vw, 16px);
+      font-weight: 700;
+      color: #fff8dc;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
     }
-    .slot-topbar {
-      display: flex;
+
+    /* STEP 2: ENTRY SCREEN */
+    #screen-entry {
       align-items: center;
-      justify-content: space-between;
-      padding: 5px 12px;
-      background: linear-gradient(180deg, #5c1111, #2e0707);
-      border-bottom: 2px solid #d97706;
-      height: 40px;
+      padding-bottom: 7vh;
     }
-    .top-btn {
-      background: #78350f;
-      border: 1px solid #fbbf24;
-      color: #fef3c7;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 800;
+
+    .top-left-controls {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .side-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: transform 0.12s ease;
+      text-decoration: none;
+      color: #fff;
+      padding: 4px;
     }
-    .meter-group {
-      display: flex;
-      gap: 12px;
-      align-items: center;
+    .side-btn:active {
+      transform: scale(0.92);
     }
-    .meter {
-      background: rgba(0,0,0,0.55);
-      border: 1px solid #b45309;
-      border-radius: 6px;
-      padding: 2px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      gap: 6px;
-      align-items: center;
+
+    .btn-exit {
+      background: linear-gradient(180deg, #e84393 0%, #8e1455 100%);
     }
-    .meter span.lbl { color: #fcd34d; font-size: 10px; }
-    .meter span.val { color: #ffffff; font-size: 13px; }
-    .ways-badge {
-      background: #92400e;
-      border: 1px solid #fde047;
-      color: #fef08a;
+
+    .btn-tg {
+      background: linear-gradient(180deg, #37aee2 0%, #1e88c9 100%);
+    }
+
+    .side-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+    }
+
+    .side-btn span {
       font-size: 10px;
-      font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 999px;
+      font-weight: 700;
+      line-height: 1.05;
+      text-align: center;
+      margin-top: 2px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
     }
 
-    .reel-frame {
-      flex: 1;
-      margin: 6px 14px;
-      background: #2b0909;
-      border: 3px solid #f59e0b;
-      border-radius: 12px;
-      padding: 6px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      position: relative;
-      box-shadow: inset 0 0 24px rgba(0,0,0,0.85);
-    }
-    .reel-col {
-      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
-      border-radius: 8px;
-      display: grid;
-      grid-template-rows: repeat(4, 1fr);
-      gap: 2px;
-      padding: 2px;
-      overflow: hidden;
-    }
-    .cell {
-      background: rgba(255, 255, 255, 0.65);
-      border-radius: 6px;
+    .entry-actions {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      font-weight: 900;
-      position: relative;
-      transition: transform 0.15s;
-    }
-    .cell.win-cell {
-      background: #fef08a;
-      box-shadow: inset 0 0 0 3px #dc2626, 0 0 12px #facc15;
-      animation: pulseWin 0.5s infinite alternate;
-    }
-    @keyframes pulseWin {
-      from { transform: scale(0.96); }
-      to { transform: scale(1.03); }
-    }
-    .cell-tag {
-      font-size: 9px;
-      font-weight: 900;
-      line-height: 1;
-      margin-top: -2px;
-    }
-    .sym-card {
-      font-size: 24px;
-      font-weight: 900;
-      text-shadow: 0 1px 0 #000;
-    }
-    .free-spin-banner {
-      display: none;
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(90deg, #dc2626, #ea580c);
-      border: 2px solid #fef08a;
-      color: #fff;
-      padding: 3px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 900;
-      z-index: 10;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      gap: 12px;
+      z-index: 15;
     }
 
-    .slot-bottombar {
+    .btn-password-login {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 6px 12px;
-      background: #140404;
-      border-top: 2px solid #b45309;
+      width: min(72vw, 340px);
       height: 54px;
-      gap: 8px;
-    }
-    .bet-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      position: relative;
-    }
-    .circ-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, #f59e0b, #b45309);
-      border: 1px solid #fef08a;
-      color: #fff;
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .bet-box {
-      background: #270a0a;
-      border: 1px solid #d97706;
-      border-radius: 8px;
-      padding: 2px 10px;
-      text-align: center;
-      min-width: 78px;
-    }
-    .bet-box .b-val { font-size: 14px; font-weight: 900; color: #fff; }
-    .bet-box .b-lbl { font-size: 9px; color: #fcd34d; }
-    .denom-btn {
-      background: linear-gradient(180deg, #22c55e, #15803d);
-      border: 2px solid #bbf7d0;
-      color: #fff;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 7px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .denom-menu {
-      display: none;
-      position: absolute;
-      bottom: 44px;
-      left: 120px;
-      background: #1f0909;
-      border: 2px solid #f59e0b;
       border-radius: 10px;
-      padding: 4px;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 50;
-    }
-    .denom-opt {
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: #78350f;
-      color: #fef3c7;
-      font-size: 11px;
-      font-weight: 900;
-      border: none;
+      border: 2px solid #ffcf56;
+      background: linear-gradient(180deg, #f76b1c 0%, #c83200 100%);
+      box-shadow: 0 5px 0 #701900, 0 8px 16px rgba(0, 0, 0, 0.65);
       cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.1s ease;
     }
-    .denom-opt.active { background: #22c55e; color: #fff; }
-    .status-strip {
-      flex: 1;
-      background: #090202;
-      border: 1px solid #78350f;
-      border-radius: 8px;
-      height: 36px;
+    .btn-password-login:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #701900;
+    }
+
+    .btn-lock-box {
+      width: 54px;
+      height: 100%;
+      background: rgba(110, 22, 0, 0.45);
+      border-right: 1px solid rgba(255, 207, 86, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #fde047;
-      padding: 0 8px;
-      text-align: center;
-    }
-    .action-btns {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      position: relative;
-    }
-    .max-btn {
-      background: linear-gradient(180deg, #f59e0b, #b45309);
-      border: 1px solid #fef08a;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 8px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .auto-btn {
-      background: #374151;
-      border: 1px solid #9ca3af;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 8px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .auto-menu {
-      display: none;
-      position: absolute;
-      bottom: 44px;
-      right: 76px;
-      background: #450a0a;
-      border: 2px solid #f59e0b;
-      border-radius: 10px;
-      padding: 4px;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 50;
-      min-width: 92px;
-    }
-    .auto-opt {
-      background: #7f1d1d;
-      color: #fef2f2;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .spin-btn {
-      background: linear-gradient(180deg, #4ade80, #16a34a);
-      border: 2px solid #dcfce7;
-      color: #052e16;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 8px 20px;
-      border-radius: 10px;
-      cursor: pointer;
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.5);
-    }
-    .spin-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+      font-size: 24px;
     }
 
-    .modal-backdrop {
-      display: none;
+    .btn-password-login .label {
+      flex: 1;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.75);
+    }
+
+    .btn-quick-login {
+      width: min(56vw, 240px);
+      height: 44px;
+      border-radius: 9px;
+      border: 1.5px solid #c98a5b;
+      background: linear-gradient(180deg, #5e2a1e 0%, #36130c 100%);
+      box-shadow: 0 4px 0 #1c0703, 0 6px 12px rgba(0, 0, 0, 0.6);
+      color: #ffeedb;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+    .btn-quick-login:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #1c0703;
+    }
+
+    .version-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 3px #000;
+      z-index: 20;
+    }
+
+    /* ORIENTAL PAGODA MODAL DIALOGS (Exit & Login Popups) */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.8);
-      z-index: 100;
+      background: rgba(0, 0, 0, 0.62);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      z-index: 100;
+      padding: 16px;
     }
-    .modal-backdrop.open { display: flex; }
-    .parchment-box {
-      background: linear-gradient(180deg, #fef3c7, #fde68a);
-      border: 4px solid #b45309;
-      border-radius: 16px;
-      color: #451a03;
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
-      padding: 12px 16px;
+    .modal-overlay.open {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
     }
-    .parchment-title {
+
+    .pagoda-dialog {
+      position: relative;
+      width: min(88vw, 490px);
+      background: linear-gradient(180deg, #690b0b 0%, #420404 100%);
+      border: 4px solid #e6b43c;
+      border-radius: 8px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), inset 0 0 24px rgba(0, 0, 0, 0.65);
+      padding: 28px 22px 22px;
       text-align: center;
+    }
+
+    /* Green & Red Pagoda Roof Trim */
+    .pagoda-roof {
+      position: absolute;
+      top: -22px;
+      left: -14px;
+      right: -14px;
+      height: 24px;
+      background: linear-gradient(180deg, #1b7a43 0%, #0d4a26 65%, #b31212 100%);
+      border-bottom: 3px solid #ffd25a;
+      border-radius: 14px 14px 4px 4px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .pagoda-title {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ffdf6b 0%, #e08e00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 22px;
+      font-weight: 700;
+      white-space: nowrap;
+      filter: drop-shadow(0 2px 0 #590000) drop-shadow(0 -2px 0 #590000) drop-shadow(2px 0 0 #590000) drop-shadow(-2px 0 0 #590000);
+    }
+
+    .btn-close-x {
+      position: absolute;
+      top: -16px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #ffe074;
+      background: radial-gradient(circle at 35% 30%, #ff5252, #a80000);
+      color: #fff;
       font-size: 20px;
       font-weight: 900;
-      color: #1d4ed8;
-      text-shadow: 0 1px 0 #fff;
-      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
     }
-    .pay-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      font-size: 11px;
+
+    .exit-message {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #fff7e0;
+      margin: 14px 0 22px;
     }
-    .pay-card {
-      background: #3b0764;
-      border: 2px solid #f59e0b;
-      border-radius: 8px;
-      padding: 5px;
+
+    .dialog-btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .pill-btn {
+      min-width: 145px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 2px solid #ffd86b;
+      font-size: 15px;
+      font-weight: 700;
       color: #fff;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    }
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pill-green {
+      background: linear-gradient(180deg, #52d12e 0%, #248a0c 100%);
+    }
+    .pill-red {
+      background: linear-gradient(180deg, #f23838 0%, #a30b0b 100%);
+    }
+    .pill-gold {
+      background: linear-gradient(180deg, #f5b935 0%, #b87306 100%);
+    }
+
+    /* Login Form Inside Pagoda Box */
+    .login-box-inner {
+      border: 1.5px solid rgba(255, 210, 90, 0.45);
+      background: rgba(45, 3, 3, 0.55);
+      border-radius: 6px;
+      padding: 14px 14px 10px;
+      margin-top: 6px;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-row label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffe9b3;
+      white-space: nowrap;
+      min-width: 112px;
+      text-align: left;
+    }
+
+    .form-row input {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 4px;
+      border: 1px solid #a84242;
+      background: #330505;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-row input::placeholder {
+      color: rgba(255, 230, 190, 0.55);
+      font-size: 12px;
+    }
+    .form-row input:focus {
+      border-color: #ffd25a;
+    }
+
+    .login-options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 10px 4px 14px;
+      font-size: 13px;
+    }
+
+    .option-check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: #fff3d1;
+    }
+    .option-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: #29b6f6;
+      cursor: pointer;
+    }
+
+    .option-forgot {
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-    .pay-card .p-ico { font-size: 24px; }
-    .pay-card .p-txt { font-size: 10px; line-height: 1.25; font-weight: 700; }
-    .rules-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.4;
-      padding: 6px 12px;
-    }
-    .modal-nav {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 10px;
-    }
-    .back-game-btn {
-      background: linear-gradient(180deg, #facc15, #ca8a04);
-      border: 2px solid #713f12;
-      color: #422006;
-      font-weight: 900;
-      font-size: 13px;
-      padding: 6px 22px;
-      border-radius: 999px;
       cursor: pointer;
-    }
-    .owner-box {
-      background: #111827;
-      border: 2px solid #fbbf24;
-      border-radius: 14px;
-      padding: 16px;
-      color: #fff;
-      width: 340px;
-      text-align: center;
-    }
-    .owner-btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .o-btn {
-      padding: 8px;
+      color: #98f598;
+      background: none;
       border: none;
-      border-radius: 8px;
-      font-weight: 800;
-      cursor: pointer;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: #2eb82e;
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .status-banner {
+      font-size: 12px;
+      color: #ffd966;
+      min-height: 18px;
+      margin-bottom: 6px;
+    }
+
+    /* STEP 4 PREVIEW LOBBY PLACEHOLDER */
+    #screen-lobby {
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lobby-card {
+      width: min(88vw, 480px);
+      background: linear-gradient(180deg, rgba(14, 48, 74, 0.94), rgba(6, 22, 38, 0.96));
+      border: 3px solid #ffd25a;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
+    }
+    .lobby-card h2 {
+      font-family: 'Cinzel', serif;
+      color: #ffd25a;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .player-pill {
+      display: inline-block;
+      background: rgba(255, 210, 90, 0.14);
+      border: 1px solid #ffd25a;
+      border-radius: 999px;
+      padding: 6px 18px;
+      margin: 10px 0 16px;
+      font-size: 15px;
+      color: #fff6d6;
+    }
+    .lobby-card p {
+      font-size: 14px;
+      color: #cbe3f0;
+      line-height: 1.5;
+      margin-bottom: 18px;
     }
   </style>
 </head>
 <body>
 
-  <div id="rotateOverlay">
-    <div class="rotate-icon">📱</div>
-    <h2>Rotate Your Phone to Landscape</h2>
-    <p style="color:#9ca3af; font-size:13px; margin-top:6px;">EZ Games - African Buffalo plays in horizontal mode.</p>
+  <!-- Rotate Phone Hint -->
+  <div id="rotate-warning">
+    <div class="phone-icon">📱</div>
+    <h2>ကျေးဇူးပြု၍ ဖုန်းကို အလျားလိုက် (Landscape) လှည့်ပါ</h2>
+    <p style="margin-top:8px; color:#ffd25a;">Please rotate your device to Landscape mode</p>
   </div>
 
-  <!-- SCREEN 1: EZ GAMES SPLASH -->
-  <div id="screen1" class="screen active">
-    <div class="ez-logo-wrap">
-      <div class="ez-crown">👑</div>
-      <div class="ez-title">EZ Games</div>
-      <div class="ez-sub">EricZann Games</div>
-    </div>
-    <div class="loader-bar-outer">
-      <div class="loader-bar-inner" id="splashBar"></div>
-    </div>
-    <button class="enter-splash-btn" onclick="enterLobbyNow()">Enter Lobby</button>
+  <div id="app">
+    <div class="bg-pattern"></div>
+
+    <!-- Decorative Coins & Sparkles -->
+    <div class="coin" style="top: 10%; left: 16%; animation-delay: 0s;"></div>
+    <div class="coin" style="top: 14%; right: 18%; animation-delay: 0.7s;"></div>
+    <div class="coin" style="bottom: 14%; left: 20%; animation-delay: 1.3s;"></div>
+    <div class="coin" style="bottom: 16%; right: 15%; animation-delay: 1.9s;"></div>
+    <div class="sparkle" style="top: 22%; left: 28%;"></div>
+    <div class="sparkle" style="top: 30%; right: 26%; animation-delay: 0.8s;"></div>
+    <div class="sparkle" style="bottom: 28%; left: 35%; animation-delay: 1.4s;"></div>
+    <div class="sparkle" style="bottom: 24%; right: 32%; animation-delay: 0.4s;"></div>
+
+    <!-- STEP 1: LOADING SCREEN -->
+    <section id="screen-loading" class="screen active">
+      <div class="brand-header">
+        <div class="logo-main">EZ GAMING</div>
+        <div class="logo-sub-wrap">
+          <div class="gold-bar-line"></div>
+          <div class="logo-sub">SPECIAL BUFFALO GAME</div>
+          <div class="gold-bar-line right"></div>
+        </div>
+      </div>
+
+      <div class="buffalo-emblem">
+        <span>EZ</span>
+        <small>BUFFALO</small>
+      </div>
+
+      <div class="loading-area">
+        <div class="progress-frame">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-percent" id="progress-percent">0%</div>
+          </div>
+        </div>
+        <div class="loading-text-mm">ညွှန်ပြချက်အချက်အလက်များရယူနေခြင်း</div>
+      </div>
+    </section>
+
+    <!-- STEP 2: ENTRY / LOGIN SCREEN -->
+    <section id="screen-entry" class="screen">
+      <!-- Top Left Exit + 2 Telegram Buttons -->
+      <div class="top-left-controls">
+        <button class="side-btn btn-exit" id="btn-open-exit" title="Exit Game">
+          <svg viewBox="0 0 24 24"><path d="M10.09 15.59L11.5 17l5-5-5-5-1.41 1.41L12.67 11H3v2h9.67l-2.58 2.59zM19 3H5c-1.11 0-2 .9-2 2v4h2V5h14v14H5v-4H3v4c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+        </button>
+
+        <a class="side-btn btn-tg" href="https://t.me/EZ_GAMING_OFFICIAL_Channel" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>Channel</span>
+        </a>
+
+        <a class="side-btn btn-tg" href="https://t.me/Verificationleader_groupB" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>Support Chat</span>
+        </a>
+      </div>
+
+      <div class="brand-header">
+        <div class="logo-main">EZ GAMING</div>
+        <div class="logo-sub-wrap">
+          <div class="gold-bar-line"></div>
+          <div class="logo-sub">SPECIAL BUFFALO GAME</div>
+          <div class="gold-bar-line right"></div>
+        </div>
+      </div>
+
+      <div class="entry-actions">
+        <button class="btn-password-login" id="btn-open-login">
+          <div class="btn-lock-box">🔓</div>
+          <div class="label">စကားဝှက်ဖြင့် Login</div>
+        </button>
+
+        <button class="btn-quick-login" id="btn-quick-login">
+          အမြန်ဝင်ပါ
+        </button>
+      </div>
+
+      <div class="version-tag">v1.0.0</div>
+    </section>
+
+    <!-- STEP 4 PLACEHOLDER: LOGGED-IN LOBBY PREVIEW -->
+    <section id="screen-lobby" class="screen">
+      <div class="lobby-card">
+        <h2>EZ GAMING LOBBY</h2>
+        <div class="player-pill" id="lobby-player-info">Player: Guest | Points: 10,000</div>
+        <p>
+          Step 1 – Step 3 စမ်းသပ်မှု အောင်မြင်ပါသည်။<br>
+          နောက်တစ်ဆင့်တွင် Main Lobby နှင့် Buffalo Slot စက်ကို ဆက်လက်ထည့်သွင်းပါမည်။
+        </p>
+        <button class="pill-btn pill-red" id="btn-logout">အကောင့်ထွက်မည် (Logout)</button>
+      </div>
+      <div class="version-tag">v1.0.0</div>
+    </section>
   </div>
 
-  <!-- SCREEN 2: LOBBY (10 ROOMS -> 5 GROUPS -> 4 CHAIRS) -->
-  <div id="screen2" class="screen">
-    <div class="lobby-top">
-      <div class="lobby-brand">👑 EZ Games Hall</div>
-      <div class="lobby-stats">
-        <div class="pill">🤖 Bots: <span id="botCountLabel">50</span> / 200</div>
-        <div class="pill">💰 Wallet: <span id="lobbyWallet">10,000</span></div>
-        <button class="top-btn" onclick="openOwner()">👑 Owner</button>
+  <!-- EXIT CONFIRMATION POPUP -->
+  <div class="modal-overlay" id="modal-exit">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">ချက်ချင်း သတိပေးခြင်း</div>
+      <p class="exit-message">
+        ချစ်ရပါသောလူကြီးမင်း ဂိမ်းမှအနားယူတော့မည်ဆိုလျှင် အတည်ပြုသည် ကိုနှိပ်ပေးပါ။
+      </p>
+      <div class="dialog-btn-row">
+        <button class="pill-btn pill-green" id="btn-confirm-exit">သေချာပါတယ်။</button>
+        <button class="pill-btn pill-red" id="btn-cancel-exit">ပယ်ဖျက်ပါ</button>
       </div>
-    </div>
-    <div class="room-tabs" id="roomTabs"></div>
-    <div class="groups-grid" id="groupsGrid"></div>
-  </div>
-
-  <!-- SCREEN 3: AFRICAN BUFFALO LOADING -->
-  <div id="screen3" class="screen">
-    <div class="buffalo-showcase">
-      <div class="preview-card">
-        <div class="preview-icon">🪙</div>
-        <div class="preview-label">SCATTER</div>
-      </div>
-      <div class="buffalo-hero">
-        <div class="buffalo-hero-icon">🦬</div>
-        <div class="buffalo-hero-title">AFRICAN<span>BUFFALO</span></div>
-      </div>
-      <div class="preview-card">
-        <div class="preview-icon">🌅</div>
-        <div class="preview-label">WILD</div>
-      </div>
-    </div>
-    <div class="game-load-wrap">
-      <div class="game-load-fill" id="gameLoadFill"></div>
-      <div class="game-load-text" id="gameLoadText">0%</div>
     </div>
   </div>
 
-  <!-- SCREEN 4: MAIN 5x4 SLOT MACHINE -->
-  <div id="screen4" class="screen">
-    <div class="slot-topbar">
-      <div style="display:flex; gap:6px; align-items:center;">
-        <button class="top-btn" onclick="leaveSeat()">⬅ Lobby</button>
-        <span style="font-size:11px; color:#fcd34d; font-weight:800;" id="seatLabel">R1 • G1 • C1</span>
+  <!-- STEP 3: PASSWORD LOGIN / REGISTER POPUP -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">ဝင်ရောက်သည်</div>
+      <button class="btn-close-x" id="btn-close-login">✕</button>
+
+      <div class="login-box-inner">
+        <div class="form-row">
+          <label for="input-username">အကောင့်နာမည်</label>
+          <input type="text" id="input-username" maxlength="12" placeholder="4 မှ 12 ဂဏန်းများ" />
+        </div>
+        <div class="form-row" style="margin-bottom: 4px;">
+          <label for="input-password">အကောင့်စကားဝှက်</label>
+          <input type="password" id="input-password" maxlength="16" placeholder="8 မှ 16 ဂဏန်းများ" />
+        </div>
       </div>
-      <div class="meter-group">
-        <div class="meter"><span class="lbl">WALLET</span><span class="val" id="walletDisplay">10000</span></div>
-        <div class="meter"><span class="lbl">BET</span><span class="val" id="betDisplay">80</span></div>
-        <div class="meter"><span class="lbl">WIN</span><span class="val" id="winDisplay">0</span></div>
-        <div class="ways-badge">1024 WAYS</div>
+
+      <div class="login-options-row">
+        <label class="option-check">
+          <input type="checkbox" id="chk-remember" checked />
+          <span>စကားဝှက်ကိုမှတ်ထားပါ။</span>
+        </label>
+
+        <button type="button" class="option-forgot" id="btn-forgot-pw">
+          <span class="q-badge">?</span>
+          <span>စကားဝှက်မေ့နေသည်။</span>
+        </button>
       </div>
-      <div style="display:flex; gap:6px;">
-        <button class="top-btn" onclick="openRulesModal('paytable')">📊 Rules</button>
-        <button class="top-btn" onclick="openOwner()">👑</button>
+
+      <div class="status-banner" id="login-status"></div>
+
+      <div class="dialog-btn-row">
+        <button class="pill-btn pill-gold" id="btn-register">အကောင့်မှတ်ပုံတင်ပါ။</button>
+        <button class="pill-btn pill-green" id="btn-submit-login">ဂိမ်းထဲသို့ဝင်ပါ။</button>
       </div>
     </div>
+  </div>
 
-    <div class="reel-frame" id="reelFrame">
-      <div class="free-spin-banner" id="freeSpinBanner">🔥 FREE GAMES LEFT: 8</div>
-  
+  <!-- FORGOT PASSWORD POPUP -->
+  <div class="modal-overlay" id="modal-forgot">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">စကားဝှက်မေ့နေသည်။</div>
+      <button class="btn-close-x" id="btn-close-forgot">✕</button>
+      <p class="exit-message">
+        စကားဝှက် ပြန်လည်ရယူရန် Customer Service (Telegram Support) သို့ ဆက်သွယ်ပေးပါ။
+      </p>
+      <div class="dialog-btn-row">
+        <a class="pill-btn pill-green" href="https://t.me/Verificationleader_groupB" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;">
+          Support Chat သို့သွားမည်
+        </a>
+        <button class="pill-btn pill-red" id="btn-cancel-forgot">ပိတ်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Screen Switcher
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Step 1: Loading Animation (0% -> 100%)
+    let progress = 0;
+    const fillEl = document.getElementById('progress-fill');
+    const percentEl = document.getElementById('progress-percent');
+
+    const loadTimer = setInterval(() => {
+      progress += Math.floor(Math.random() * 6) + 3;
+      if (progress >= 100) {
+        progress = 100;
+        fillEl.style.width = '100%';
+        percentEl.textContent = '100%';
+        clearInterval(loadTimer);
+        setTimeout(() => showScreen('screen-entry'), 450);
+      } else {
+        fillEl.style.width = progress + '%';
+        percentEl.textContent = progress + '%';
+      }
+    }, 85);
+
+    // Step 2: Exit Dialog Controls
+    const modalExit = document.getElementById('modal-exit');
+    document.getElementById('btn-open-exit').onclick = () => modalExit.classList.add('open');
+    document.getElementById('btn-cancel-exit').onclick = () => modalExit.classList.remove('open');
+    document.getElementById('btn-confirm-exit').onclick = () => {
+      modalExit.classList.remove('open');
+      if (navigator.app && navigator.app.exitApp) {
+        navigator.app.exitApp();
+      } else {
+        window.close();
+        alert('ဂိမ်းမှ ထွက်လိုက်ပါပြီ (App Closed)');
+      }
+    };
+
+    // Step 3: Login / Register Controls
+    const modalLogin = document.getElementById('modal-login');
+    const modalForgot = document.getElementById('modal-forgot');
+    const userInput = document.getElementById('input-username');
+    const passInput = document.getElementById('input-password');
+    const rememberChk = document.getElementById('chk-remember');
+    const statusBanner = document.getElementById('login-status');
+
+    // Load saved credentials if Remember Password was checked
+    const savedCreds = JSON.parse(localStorage.getItem('ez_saved_creds') || 'null');
+    if (savedCreds) {
+      userInput.value = savedCreds.username || '';
+      passInput.value = savedCreds.password || '';
+      rememberChk.checked = true;
+    }
+
+    document.getElementById('btn-open-login').onclick = () => {
+      statusBanner.textContent = '';
+      modalLogin.classList.add('open');
+    };
+    document.getElementById('btn-close-login').onclick = () => modalLogin.classList.remove('open');
+
+    // Forgot Password Popup
+    document.getElementById('btn-forgot-pw').onclick = () => {
+      modalLogin.classList.remove('open');
+      modalForgot.classList.add('open');
+    };
+    document.getElementById('btn-close-forgot').onclick = () => modalForgot.classList.remove('open');
+    document.getElementById('btn-cancel-forgot').onclick = () => modalForgot.classList.remove('open');
+
+    // Enter Lobby Helper
+    function enterLobby(username, points) {
+      document.getElementById('lobby-player-info').textContent =
+        `Player: ${username}  |  Points: ${points.toLocaleString()}`;
+      modalLogin.classList.remove('open');
+      showScreen('screen-lobby');
+    }
+
+    // Register Account (Local Device Storage)
+    document.getElementById('btn-register').onclick = () => {
+      const u = userInput.value.trim();
+      const p = passInput.value.trim();
+      if (u.length < 4 || u.length > 12) {
+        statusBanner.textContent = 'အကောင့်နာမည် 4 မှ 12 လုံးအတွင်း ထည့်ပါ။';
+        return;
+      }
+      if (p.length < 8 || p.length > 16) {
+        statusBanner.textContent = 'စကားဝှက် 8 မှ 16 လုံးအတွင်း ထည့်ပါ။';
+        return;
+      }
+      const accounts = JSON.parse(localStorage.getItem('ez_accounts') || '{}');
+      if (accounts[u]) {
+        statusBanner.textContent = 'ဤအကောင့်နာမည် ရှိပြီးသားဖြစ်ပါသည်။';
+        return;
+      }
+      accounts[u] = { password: p, points: 10000 };
+      localStorage.setItem('ez_accounts', JSON.stringify(accounts));
+      if (rememberChk.checked) {
+        localStorage.setItem('ez_saved_creds', JSON.stringify({ username: u, password: p }));
+      }
+      statusBanner.textContent = 'အကောင့်ဖွင့်ခြင်း အောင်မြင်ပါသည်! ဝင်ရောက်နေသည်...';
+      setTimeout(() => enterLobby(u, 10000), 650);
+    };
+
+    // Password Login
+    document.getElementById('btn-submit-login').onclick = () => {
+      const u = userInput.value.trim();
+      const p = passInput.value.trim();
+      if (!u || !p) {
+        statusBanner.textContent = 'အကောင့်နာမည်နှင့် စကားဝှက် ထည့်သွင်းပါ။';
+        return;
+      }
+      const accounts = JSON.parse(localStorage.getItem('ez_accounts') || '{}');
+      if (!accounts[u] || accounts[u].password !== p) {
+        statusBanner.textContent = 'အကောင့်နာမည် သို့မဟုတ် စကားဝှက် မှားယွင်းနေပါသည်။';
+        return;
+      }
+      if (rememberChk.checked) {
+        localStorage.setItem('ez_saved_creds', JSON.stringify({ username: u, password: p }));
+      } else {
+        localStorage.removeItem('ez_saved_creds');
+      }
+      enterLobby(u, accounts[u].points);
+    };
+
+    // Quick Login (Guest Mode)
+    document.getElementById('btn-quick-login').onclick = () => {
+      let guest = JSON.parse(localStorage.getItem('ez_guest_profile') || 'null');
+      if (!guest) {
+        const randId = 'Guest_' + Math.floor(1000 + Math.random() * 9000);
+        guest = { username: randId, points: 10000 };
+        localStorage.setItem('ez_guest_profile', JSON.stringify(guest));
+      }
+      enterLobby(guest.username, guest.points);
+    };
+
+    // Logout from Preview Lobby
+    document.getElementById('btn-logout').onclick = () => showScreen('screen-entry');
+  </script>
+</body>
+</html>

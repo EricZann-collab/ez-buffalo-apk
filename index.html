@@ -682,4 +682,509 @@
     <!-- STEP 2: ENTRY SCREEN -->
     <section id="screen-entry" class="screen">
       <div class="top-left-controls">
-        <button clas
+        <button class="side-btn btn-exit" id="btn-open-exit" type="button">
+          <span>🚪</span>
+          <span>Exit</span>
+        </button>
+        <a class="side-btn btn-tg" href="https://t.me/EZ_GAMING_OFFICIAL_Channel" target="_blank" rel="noopener">
+          <span>📢</span>
+          <span>Channel</span>
+        </a>
+        <a class="side-btn btn-tg" href="https://t.me/Verificationleader_groupB" target="_blank" rel="noopener">
+          <span>💬</span>
+          <span>Support</span>
+        </a>
+      </div>
+
+      <div class="brand-header">
+        <div class="logo-main">EZGAMING</div>
+        <div class="logo-sub-wrap">
+          <div class="gold-bar-line"></div>
+          <div class="logo-sub">SPECIAL BUFFALO GAME</div>
+          <div class="gold-bar-line right"></div>
+        </div>
+      </div>
+
+      <div class="entry-actions">
+        <button class="btn-password-login" id="btn-open-login" type="button">
+          <div class="btn-lock-box">🔓</div>
+          <div class="label">စကားဝှက်ဖြင့် Login</div>
+        </button>
+        <button class="btn-quick-login" id="btn-quick-login" type="button">
+          အမြန်ဝင်ပါ
+        </button>
+      </div>
+
+      <div class="version-tag">v1.0.0</div>
+    </section>
+
+    <!-- MAIN LOBBY -->
+    <section id="screen-lobby" class="screen">
+      <header class="lobby-topbar">
+        <div class="topbar-group">
+          <span class="vip-badge">VIP 1</span>
+          <span class="player-name-chip" id="lobby-username">Guest</span>
+          <div class="balance-pill">🪙 <span id="lobby-balance">10,000</span></div>
+        </div>
+        <div class="topbar-group">
+          <button class="top-action-btn top-btn-deposit" id="btn-top-deposit" type="button">ဖြည့်ပါ</button>
+          <a class="top-action-btn top-btn-channel" href="https://t.me/EZ_GAMING_OFFICIAL_Channel" target="_blank" rel="noopener">Official Channel</a>
+          <div class="balance-pill">🏮 <span id="lobby-gems">3</span></div>
+          <button class="gear-btn" id="btn-open-settings" type="button">⚙</button>
+        </div>
+      </header>
+
+      <main class="lobby-cards-wrap">
+        <div class="game-card card-buffalo" onclick="openGamePreview('EZ BUFFALO')">
+          <div class="card-jp-box">
+            <div class="card-jp-label">JACKPOT TREE</div>
+            <div class="card-jp-num">18,273,647</div>
+          </div>
+          <div class="card-emoji">🐃</div>
+          <div class="card-banner">
+            <div class="card-title-en">EZ BUFFALO</div>
+            <div class="card-title-mm">ကျွဲဂိမ်း</div>
+          </div>
+        </div>
+
+        <div class="game-card card-special" onclick="openGamePreview('SPECIAL BUFFALO')">
+          <div class="card-jp-box">
+            <div class="card-jp-label">SPECIAL POOL</div>
+            <div class="card-jp-num">7,193,782</div>
+          </div>
+          <div class="card-emoji">🦬</div>
+          <div class="card-banner">
+            <div class="card-title-en">SPECIAL BUFFALO</div>
+            <div class="card-title-mm">အထူးကျွဲဂိမ်း</div>
+          </div>
+        </div>
+
+        <div class="game-card card-fire" onclick="openGamePreview('ULTIMATE FIRE LINK')">
+          <div class="card-jp-box">
+            <div class="card-jp-label">FIRE LINK</div>
+            <div class="card-jp-num">12,450,900</div>
+          </div>
+          <div class="card-emoji">🔥</div>
+          <div class="card-banner">
+            <div class="card-title-en">FIRE LINK</div>
+            <div class="card-title-mm">မီးလျှံဂျက်ပေါ့</div>
+          </div>
+        </div>
+
+        <div class="game-card card-dragon" onclick="openGamePreview('GRAND DRAGONS')">
+          <div class="card-jp-box">
+            <div class="card-jp-label">GRAND DRAGONS</div>
+            <div class="card-jp-num">9,840,120</div>
+          </div>
+          <div class="card-emoji">🐉</div>
+          <div class="card-banner">
+            <div class="card-title-en">GRAND DRAGONS</div>
+            <div class="card-title-mm">နဂါးကြီးဂိမ်း</div>
+          </div>
+        </div>
+
+        <div class="game-card card-lux" onclick="openGamePreview('LUXURY LINE')">
+          <div class="card-jp-box">
+            <div class="card-jp-label">LUXURY LINE</div>
+            <div class="card-jp-num">16,809,343</div>
+          </div>
+          <div class="card-emoji">👑</div>
+          <div class="card-banner">
+            <div class="card-title-en">LUXURY LINE</div>
+            <div class="card-title-mm">လိုင်းစုံဂိမ်း</div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="lobby-bottombar">
+        <div class="bottom-nav-group">
+          <a class="bottom-nav-btn" href="https://t.me/Verificationleader_groupB" target="_blank" rel="noopener">
+            <span class="b-icon">📩</span>
+            <span>၂၄ နာရီ ဆက်သွယ်ရန်</span>
+          </a>
+          <button class="bottom-nav-btn" id="btn-bottom-bank" type="button">
+            <span class="b-icon">🏦</span>
+            <span>ဘဏ်သေတ္တာ (<span id="vault-balance">0</span>)</span>
+          </button>
+          <button class="bottom-nav-btn" id="btn-bottom-withdraw" type="button">
+            <span class="b-icon">💸</span>
+            <span>ထုတ်ယူခြင်း</span>
+          </button>
+          <button class="bottom-nav-btn" id="btn-bottom-promo" type="button">
+            <span class="b-icon">🎁</span>
+            <span>ပရိုမိုးရှင်း</span>
+          </button>
+        </div>
+        <button class="fab-deposit" id="btn-fab-deposit" type="button">ဖြည့်ပါ</button>
+      </footer>
+    </section>
+  </div>
+
+  <!-- EXIT MODAL -->
+  <div class="modal-overlay" id="modal-exit">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">ချက်ချင်း သတိပေးခြင်း</div>
+      <p class="exit-message">ချစ်ရပါသောလူကြီးမင်း ဂိမ်းမှအနားယူတော့မည်ဆိုလျှင် အတည်ပြုသည် ကိုနှိပ်ပေးပါ။</p>
+      <div class="dialog-btn-row">
+        <button class="pill-btn pill-green" id="btn-confirm-exit" type="button">သေချာပါတယ်။</button>
+        <button class="pill-btn pill-red" id="btn-cancel-exit" type="button">ပယ်ဖျက်ပါ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">ဝင်ရောက်သည်</div>
+      <button class="btn-close-x" id="btn-close-login" type="button">✕</button>
+      <div class="form-row">
+        <label for="input-username">အကောင့်နာမည်</label>
+        <input type="text" id="input-username" maxlength="12" placeholder="4 မှ 12 လုံး" />
+      </div>
+      <div class="form-row">
+        <label for="input-password">အကောင့်စကားဝှက်</label>
+        <input type="password" id="input-password" maxlength="16" placeholder="8 မှ 16 လုံး" />
+      </div>
+      <div class="login-options-row">
+        <label class="option-check"><input type="checkbox" id="chk-remember" checked /><span>စကားဝှက်ကိုမှတ်ထားပါ။</span></label>
+        <button type="button" class="option-forgot" id="btn-forgot-pw">? စကားဝှက်မေ့နေသည်။</button>
+      </div>
+      <div class="status-banner" id="login-status"></div>
+      <div class="dialog-btn-row">
+        <button class="pill-btn pill-gold" id="btn-register" type="button">အကောင့်မှတ်ပုံတင်ပါ။</button>
+        <button class="pill-btn pill-green" id="btn-submit-login" type="button">ဂိမ်းထဲသို့ဝင်ပါ။</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD MODAL -->
+  <div class="modal-overlay" id="modal-forgot">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">စကားဝှက်မေ့နေသည်။</div>
+      <button class="btn-close-x" id="btn-close-forgot" type="button">✕</button>
+      <p class="exit-message">စကားဝှက် ပြန်လည်ရယူရန် Support Chat သို့ ဆက်သွယ်ပေးပါ။</p>
+      <div class="dialog-btn-row">
+        <a class="pill-btn pill-green" href="https://t.me/Verificationleader_groupB" target="_blank" rel="noopener">Support Chat</a>
+        <button class="pill-btn pill-red" id="btn-cancel-forgot" type="button">ပိတ်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPOSIT STEP 1 -->
+  <div class="modal-overlay" id="modal-deposit-step1">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">ဖြည့်ပါ</div>
+      <button class="btn-close-x" id="btn-close-dep1" type="button">✕</button>
+      <div class="deposit-step1-grid">
+        <div class="method-tabs">
+          <button type="button" class="method-tab-btn active" data-method="KPAY" id="tab-kpay">KPAY</button>
+          <button type="button" class="method-tab-btn" data-method="WAVE PAY" id="tab-wave">WAVE PAY</button>
+        </div>
+        <div class="deposit-panel-right">
+          <div class="pagoda-title" id="dep1-method-heading" style="font-size:15px;">KPAY ဖြည့်ပါ</div>
+          <input type="number" id="dep1-amount-input" class="amount-input-box" min="100" step="100" value="10000" />
+          <div class="preset-grid">
+            <button type="button" class="preset-btn" data-amt="2000">2K</button>
+            <button type="button" class="preset-btn" data-amt="5000">5K</button>
+            <button type="button" class="preset-btn" data-amt="10000">10K</button>
+            <button type="button" class="preset-btn" data-amt="30000">30K</button>
+            <button type="button" class="preset-btn" data-amt="50000">50K</button>
+            <button type="button" class="preset-btn" data-amt="100000">100K</button>
+            <button type="button" class="preset-btn" data-amt="200000">200K</button>
+            <button type="button" class="preset-btn" data-amt="500000">500K</button>
+          </div>
+        </div>
+      </div>
+      <div class="status-banner" id="dep1-status"></div>
+      <div class="dialog-btn-row">
+        <button type="button" class="pill-btn pill-green" id="btn-dep1-confirm">သေချာပါတယ်။</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPOSIT STEP 2 -->
+  <div class="modal-overlay" id="modal-deposit-step2">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title">ငွေပေးချေမှု လွှဲပြောင်းခြင်း</div>
+      <button class="btn-close-x" id="btn-close-dep2" type="button">✕</button>
+      <div class="transfer-box">
+        <div class="transfer-row">
+          <span class="transfer-label">ဘဏ်အသုံးပြုသူအမည်</span>
+          <div class="transfer-val-box" id="dep2-acc-name">EZGAMING</div>
+          <button type="button" class="copy-mini-btn" onclick="copyText('dep2-acc-name')">ကူးယူပါ</button>
+        </div>
+        <div class="transfer-row">
+          <span class="transfer-label">ဘဏ်ကဒ်နံပါတ်</span>
+          <div class="transfer-val-box" id="dep2-acc-num">09254579947</div>
+          <button type="button" class="copy-mini-btn" onclick="copyText('dep2-acc-num')">ကူးယူပါ</button>
+        </div>
+        <div class="transfer-row">
+          <span class="transfer-label">ငွေလွှဲပြေစာ ဂဏန်း ၅ လုံး</span>
+          <div class="transfer-val-box receipt-code-highlight" id="dep2-receipt-code">00000</div>
+          <button type="button" class="copy-mini-btn" onclick="copyText('dep2-receipt-code')">ကူးယူပါ</button>
+        </div>
+        <div class="transfer-row">
+          <span class="transfer-label">ငွေပေးချေသူအမည်</span>
+          <input type="text" id="dep2-sender-name" class="transfer-input" placeholder="အမည်ထည့်ပါ" />
+        </div>
+        <div class="transfer-row" style="margin-bottom:4px;">
+          <span class="transfer-label">ငွေသွင်းသည့်ပမာဏ</span>
+          <div class="transfer-val-box" id="dep2-amount-display">10000</div>
+        </div>
+        <p class="transfer-note">
+          ကျေးဇူးပြု၍ ဖော်ပြပါ အကောင့်သို့ ငွေလွှဲပြီးနောက် ပြေစာနံပါတ် (ဂဏန်း ၅ လုံး) နှင့် အတူ သေချာပါတယ်။ ကိုနှိပ်ပေးပါ။
+        </p>
+      </div>
+      <div class="status-banner" id="dep2-status"></div>
+      <div class="dialog-btn-row">
+        <button type="button" class="pill-btn pill-red" id="btn-dep2-cancel">ပယ်ဖျက်ပါ</button>
+        <button type="button" class="pill-btn pill-green" id="btn-dep2-confirm">သေချာပါတယ်။</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO MODAL -->
+  <div class="modal-overlay" id="modal-info">
+    <div class="pagoda-dialog">
+      <div class="pagoda-roof"></div>
+      <div class="pagoda-title" id="info-title">အချက်အလက်</div>
+      <button class="btn-close-x" id="btn-close-info" type="button">✕</button>
+      <p class="exit-message" id="info-body"></p>
+      <div class="dialog-btn-row" id="info-actions">
+        <button type="button" class="pill-btn pill-green" id="btn-info-ok">သေချာပါတယ်။</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAYMENT_CONFIG = {
+      KPAY: { label: 'KPAY ဖြည့်ပါ', accountName: 'EZGAMING', accountNumber: '09254579947' },
+      'WAVE PAY': { label: 'WAVE PAY ဖြည့်ပါ', accountName: 'EZGAMING', accountNumber: '09254579947' }
+    };
+    const STARTING_POINTS = 10000;
+
+    let currentUser = { username: 'Guest', points: STARTING_POINTS, vault: 0, gems: 3, isGuest: true };
+    let selectedMethod = 'KPAY';
+    let selectedDepositAmount = 10000;
+    let currentReceipt5Digits = '00000';
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('active'); });
+      document.getElementById(id).classList.add('active');
+    }
+
+    function refreshLobbyUI() {
+      document.getElementById('lobby-username').textContent = currentUser.username;
+      document.getElementById('lobby-balance').textContent = currentUser.points.toLocaleString();
+      document.getElementById('vault-balance').textContent = currentUser.vault.toLocaleString();
+      document.getElementById('lobby-gems').textContent = currentUser.gems;
+    }
+
+    function saveCurrentUser() {
+      try {
+        if (currentUser.isGuest) {
+          localStorage.setItem('ez_guest_profile', JSON.stringify(currentUser));
+        } else {
+          const accounts = JSON.parse(localStorage.getItem('ez_accounts') || '{}');
+          if (accounts[currentUser.username]) {
+            accounts[currentUser.username].points = currentUser.points;
+            accounts[currentUser.username].vault = currentUser.vault;
+            localStorage.setItem('ez_accounts', JSON.stringify(accounts));
+          }
+        }
+      } catch (e) {}
+      refreshLobbyUI();
+    }
+
+    let progress = 0;
+    const fillEl = document.getElementById('progress-fill');
+    const percentEl = document.getElementById('progress-percent');
+    const loadTimer = setInterval(function () {
+      progress += 8;
+      if (progress >= 100) {
+        progress = 100;
+        fillEl.style.width = '100%';
+        percentEl.textContent = '100%';
+        clearInterval(loadTimer);
+        setTimeout(function () { showScreen('screen-entry'); }, 350);
+      } else {
+        fillEl.style.width = progress + '%';
+        percentEl.textContent = progress + '%';
+      }
+    }, 70);
+
+    document.getElementById('btn-open-exit').onclick = function () { document.getElementById('modal-exit').classList.add('open'); };
+    document.getElementById('btn-cancel-exit').onclick = function () { document.getElementById('modal-exit').classList.remove('open'); };
+    document.getElementById('btn-confirm-exit').onclick = function () {
+      document.getElementById('modal-exit').classList.remove('open');
+      openInfoModal('ထွက်ခွာခြင်း', 'ဂိမ်းမှ ထွက်လိုက်ပါပြီ။');
+    };
+
+    document.getElementById('btn-open-login').onclick = function () {
+      document.getElementById('login-status').textContent = '';
+      document.getElementById('modal-login').classList.add('open');
+    };
+    document.getElementById('btn-close-login').onclick = function () { document.getElementById('modal-login').classList.remove('open'); };
+    document.getElementById('btn-forgot-pw').onclick = function () {
+      document.getElementById('modal-login').classList.remove('open');
+      document.getElementById('modal-forgot').classList.add('open');
+    };
+    document.getElementById('btn-close-forgot').onclick = function () { document.getElementById('modal-forgot').classList.remove('open'); };
+    document.getElementById('btn-cancel-forgot').onclick = function () { document.getElementById('modal-forgot').classList.remove('open'); };
+
+    function enterLobby(userObj) {
+      currentUser = userObj;
+      refreshLobbyUI();
+      document.getElementById('modal-login').classList.remove('open');
+      showScreen('screen-lobby');
+    }
+
+    document.getElementById('btn-register').onclick = function () {
+      const u = document.getElementById('input-username').value.trim();
+      const p = document.getElementById('input-password').value.trim();
+      const st = document.getElementById('login-status');
+      if (u.length < 4 || u.length > 12) { st.textContent = 'အကောင့်နာမည် 4 မှ 12 လုံးထည့်ပါ။'; return; }
+      if (p.length < 8 || p.length > 16) { st.textContent = 'စကားဝှက် 8 မှ 16 လုံးထည့်ပါ။'; return; }
+      const accounts = JSON.parse(localStorage.getItem('ez_accounts') || '{}');
+      if (accounts[u]) { st.textContent = 'ဤအကောင့်နာမည် ရှိပြီးသားဖြစ်ပါသည်။'; return; }
+      accounts[u] = { password: p, points: STARTING_POINTS, vault: 0 };
+      localStorage.setItem('ez_accounts', JSON.stringify(accounts));
+      enterLobby({ username: u, points: STARTING_POINTS, vault: 0, gems: 3, isGuest: false });
+    };
+
+    document.getElementById('btn-submit-login').onclick = function () {
+      const u = document.getElementById('input-username').value.trim();
+      const p = document.getElementById('input-password').value.trim();
+      const st = document.getElementById('login-status');
+      const accounts = JSON.parse(localStorage.getItem('ez_accounts') || '{}');
+      if (!accounts[u] || accounts[u].password !== p) {
+        st.textContent = 'အကောင့်နာမည် သို့မဟုတ် စကားဝှက် မှားယွင်းနေပါသည်။';
+        return;
+      }
+      enterLobby({ username: u, points: accounts[u].points || STARTING_POINTS, vault: accounts[u].vault || 0, gems: 3, isGuest: false });
+    };
+
+    document.getElementById('btn-quick-login').onclick = function () {
+      const randId = 'Guest_' + Math.floor(1000 + Math.random() * 9000);
+      enterLobby({ username: randId, points: STARTING_POINTS, vault: 0, gems: 3, isGuest: true });
+    };
+
+    function setDepositMethod(method) {
+      selectedMethod = method;
+      document.querySelectorAll('.method-tab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.method === method);
+      });
+      document.getElementById('dep1-method-heading').textContent = PAYMENT_CONFIG[method].label;
+      document.getElementById('dep1-status').textContent = '';
+    }
+
+    function openDepositStep1() {
+      setDepositMethod('KPAY');
+      document.getElementById('dep1-amount-input').value = '10000';
+      document.getElementById('dep1-status').textContent = '';
+      document.getElementById('modal-deposit-step1').classList.add('open');
+    }
+
+    document.getElementById('btn-top-deposit').onclick = openDepositStep1;
+    document.getElementById('btn-fab-deposit').onclick = openDepositStep1;
+    document.getElementById('btn-close-dep1').onclick = function () { document.getElementById('modal-deposit-step1').classList.remove('open'); };
+    document.getElementById('tab-kpay').onclick = function () { setDepositMethod('KPAY'); };
+    document.getElementById('tab-wave').onclick = function () { setDepositMethod('WAVE PAY'); };
+
+    document.querySelectorAll('.preset-btn').forEach(function (btn) {
+      btn.onclick = function () { document.getElementById('dep1-amount-input').value = btn.dataset.amt; };
+    });
+
+    document.getElementById('btn-dep1-confirm').onclick = function () {
+      const amt = parseInt(document.getElementById('dep1-amount-input').value, 10);
+      if (isNaN(amt) || amt < 100) {
+        document.getElementById('dep1-status').textContent = 'ငွေပမာဏ မှန်ကန်စွာ ထည့်ပါ။';
+        return;
+      }
+      selectedDepositAmount = amt;
+      currentReceipt5Digits = String(Math.floor(10000 + Math.random() * 90000));
+      const cfg = PAYMENT_CONFIG[selectedMethod];
+      document.getElementById('dep2-acc-name').textContent = cfg.accountName;
+      document.getElementById('dep2-acc-num').textContent = cfg.accountNumber;
+      document.getElementById('dep2-receipt-code').textContent = currentReceipt5Digits;
+      document.getElementById('dep2-sender-name').value = '';
+      document.getElementById('dep2-amount-display').textContent = selectedDepositAmount.toLocaleString();
+      document.getElementById('dep2-status').textContent = '';
+      document.getElementById('modal-deposit-step1').classList.remove('open');
+      document.getElementById('modal-deposit-step2').classList.add('open');
+    };
+
+    document.getElementById('btn-close-dep2').onclick = function () { document.getElementById('modal-deposit-step2').classList.remove('open'); };
+    document.getElementById('btn-dep2-cancel').onclick = function () { document.getElementById('modal-deposit-step2').classList.remove('open'); };
+
+    document.getElementById('btn-dep2-confirm').onclick = function () {
+      const sender = document.getElementById('dep2-sender-name').value.trim();
+      if (!sender) {
+        document.getElementById('dep2-status').textContent = 'ငွေပေးချေသူအမည် ထည့်သွင်းပါ။';
+        return;
+      }
+      currentUser.points += selectedDepositAmount;
+      saveCurrentUser();
+      const rec = currentReceipt5Digits;
+      const amtText = selectedDepositAmount.toLocaleString();
+      document.getElementById('modal-deposit-step2').classList.remove('open');
+      openInfoModal('ငွေဖြည့်ခြင်း အောင်မြင်ပါသည်', 'ပြေစာနံပါတ်: ' + rec + '\nငွေပေးချေသူ: ' + sender + '\nပမာဏ: +' + amtText);
+    };
+
+    function copyText(id) {
+      const val = document.getElementById(id).textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(function () {});
+      }
+      document.getElementById('dep2-status').textContent = 'ကူးယူပြီးပါပြီ: ' + val;
+    }
+
+    function openInfoModal(title, body) {
+      document.getElementById('info-title').textContent = title;
+      document.getElementById('info-body').innerText = body;
+      document.getElementById('info-actions').innerHTML = '<button type="button" class="pill-btn pill-green" onclick="document.getElementById(\'modal-info\').classList.remove(\'open\');">သေချာပါတယ်။</button>';
+      document.getElementById('modal-info').classList.add('open');
+    }
+    document.getElementById('btn-close-info').onclick = function () { document.getElementById('modal-info').classList.remove('open'); };
+
+    document.getElementById('btn-bottom-bank').onclick = function () {
+      if (currentUser.points >= 1000) {
+        currentUser.points -= 1000;
+        currentUser.vault += 1000;
+        saveCurrentUser();
+        openInfoModal('ဘဏ်သေတ္တာ', '1,000 Points ကို ဘဏ်သေတ္တာထဲ သိမ်းဆည်းပြီးပါပြီ။');
+      } else {
+        openInfoModal('ဘဏ်သေတ္တာ', 'ဘဏ်သေတ္တာထဲတွင် ' + currentUser.vault.toLocaleString() + ' Points ရှိပါသည်။');
+      }
+    };
+
+    document.getElementById('btn-bottom-withdraw').onclick = function () {
+      openInfoModal('ထုတ်ယူခြင်း', 'ငွေထုတ်ယူရန် Support Chat (Verificationleader_groupB) သို့ ဆက်သွယ်ပေးပါ။');
+    };
+
+    document.getElementById('btn-bottom-promo').onclick = function () {
+      currentUser.points += 1000;
+      saveCurrentUser();
+      openInfoModal('ပရိုမိုးရှင်း', 'ဘောနပ်စ် +1,000 Points ရရှိပါပြီ!');
+    };
+
+    document.getElementById('btn-open-settings').onclick = function () {
+      document.getElementById('info-title').textContent = 'ဆက်တင်';
+      document.getElementById('info-body').innerText = 'အကောင့်: ' + currentUser.username + '\nလက်ကျန်: ' + currentUser.points.toLocaleString() + ' Points';
+      document.getElementById('info-actions').innerHTML =
+        '<button type="button" class="pill-btn pill-red" onclick="showScreen(\'screen-entry\'); document.getElementById(\'modal-info\').classList.remove(\'open\');">Logout</button>' +
+        '<button type="button" class="pill-btn pill-green" onclick="document.getElementById(\'modal-info\').classList.remove(\'open\');">ပိတ်မည်</button>';
+      document.getElementById('modal-info').classList.add('open');
+    };
+
+    function openGamePreview(name) {
+      openInfoModal(name, name + ' ဂိမ်းစက်ကို နောက်တစ်ဆင့်တွင် ထည့်သွင်းပါမည်။');
+    }
+  </script>
+</body>
+</html>
